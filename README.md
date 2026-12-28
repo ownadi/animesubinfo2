@@ -16,6 +16,9 @@ uv run basedpyright
 uv run ruff check
 ```
 
+CI runs all of these except the live tests, with the test suite on the oldest and
+newest supported Python versions.
+
 Supported Python versions run from the one embedded in the current stable Kodi
 (3.11, Kodi 21) to the newest release (3.15), which is also the version in
 `.python-version` that the workspace develops on. To check the oldest one:
