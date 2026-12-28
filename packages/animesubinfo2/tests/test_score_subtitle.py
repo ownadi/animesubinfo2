@@ -4,7 +4,7 @@ These are the fitness cases of the old animesubinfo library, restated for the or
 `MatchScore` that replaced the bit-packed integer.
 """
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from animesubinfo2 import (
@@ -39,7 +39,7 @@ def subtitle(
         to_episode=to_episode,
         author="author",
         added_by="uploader",
-        added_at=datetime(year, 1, 1, tzinfo=timezone.utc),
+        added_at=datetime(year, 1, 1, tzinfo=UTC),
         files=files,
         description=description,
     )

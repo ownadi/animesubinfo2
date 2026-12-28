@@ -32,7 +32,7 @@ class AnitopyParser(ParserAdapter):
     def __init__(self) -> None:
         try:
             import anitopy  # type: ignore[import-untyped]
-            import anitopy.keyword as keyword  # type: ignore[import-untyped]
+            from anitopy import keyword  # type: ignore[import-untyped]
         except ImportError as error:
             raise ImportError(
                 "AnitopyParser needs the anitopy package: `pip install animesubinfo2[anitopy]`"

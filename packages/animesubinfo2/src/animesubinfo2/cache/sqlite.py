@@ -9,6 +9,7 @@ from collections.abc import Callable
 from os import PathLike
 from pathlib import Path
 from types import TracebackType
+from typing import Self
 
 try:
     import aiosqlite
@@ -93,7 +94,7 @@ class SqliteCache:
                 await self._connection.close()
                 self._connection = None
 
-    async def __aenter__(self) -> "SqliteCache":
+    async def __aenter__(self) -> Self:
         await self._connect()
         return self
 

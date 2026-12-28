@@ -24,7 +24,7 @@ Attrs = dict[str, str]
 class Node:
     tag: str
     attrs: Attrs
-    children: "list[Node | str]" = field(default_factory=lambda: [])
+    children: "list[Node | str]" = field(default_factory=list)
 
     def iter(self) -> "Iterator[Node]":
         """This node and all element descendants, in document order."""

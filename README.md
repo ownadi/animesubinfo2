@@ -13,6 +13,7 @@ uv sync --all-packages --all-extras
 uv run pytest                 # offline suite
 uv run pytest -m live         # against the real site (rate-limited)
 uv run basedpyright
+uv run ruff check
 ```
 
 Supported Python versions run from the one embedded in the current stable Kodi

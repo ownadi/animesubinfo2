@@ -30,11 +30,13 @@ async def test_feed_check_precedes_pages_and_is_not_repeated():
     async def record(request: httpx.Request) -> None:
         requested.append(request.url.path)
 
-    async with httpx.AsyncClient(event_hooks={"request": [record]}) as http:
-        async with AnimeSubInfo(http_client=http) as instance:
-            first = await instance.search_page("Bakuman")
-            listing = await instance.get_anime_page("bakuman-tv", episode=3)
-            assert await instance.search_page("Bakuman") == first
+    async with (
+        httpx.AsyncClient(event_hooks={"request": [record]}) as http,
+        AnimeSubInfo(http_client=http) as instance,
+    ):
+        first = await instance.search_page("Bakuman")
+        listing = await instance.get_anime_page("bakuman-tv", episode=3)
+        assert await instance.search_page("Bakuman") == first
 
     assert requested == ["/rss/napisy", "/szukaj", "/anime/bakuman-tv"]
     assert listing.subtitles

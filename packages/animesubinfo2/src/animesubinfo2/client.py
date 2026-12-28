@@ -7,7 +7,7 @@ from datetime import date
 from email.message import Message
 from pathlib import PurePosixPath
 from types import TracebackType
-from typing import Literal, Protocol, TypeVar
+from typing import Literal, Protocol, Self, TypeVar
 from urllib.parse import quote, unquote, urlsplit
 
 import httpx
@@ -177,7 +177,7 @@ class AnimeSubInfo:
             unverified_ttl=lifetimes.unverified.total_seconds(),
         )
 
-    async def __aenter__(self) -> "AnimeSubInfo":
+    async def __aenter__(self) -> Self:
         return self
 
     async def __aexit__(

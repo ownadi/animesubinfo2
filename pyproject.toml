@@ -4,6 +4,8 @@ members = ["packages/*"]
 [dependency-groups]
 dev = [
     "basedpyright>=1.39.10",
+    # Held to one minor series: newer ones widen the default rule set.
+    "ruff>=0.17.8,<0.18",
 ]
 
 [tool.basedpyright]
@@ -26,8 +28,11 @@ extraPaths = ["packages/animesubinfo2/tests"]
 root = "packages"
 
 [tool.ruff]
+line-length = 100
 # Same floor as `pythonVersion` above.
 target-version = "py311"
+# Where first-party modules live, so that imports are sorted accordingly.
+src = ["packages/*/src", "packages/*/tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["packages/animesubinfo2/tests"]

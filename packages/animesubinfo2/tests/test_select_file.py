@@ -176,8 +176,10 @@ class TestArchiveLayout:
             for extension in ("ass", "sub"):
                 members.append(
                     (
-                        f"EP {episode:02d}/[Anime-Shichi] Code Geass {episode:02d} "
-                        f"(BD 1920x1080 x264 AAC) [{checksum}].{extension}",
+                        (
+                            f"EP {episode:02d}/[Anime-Shichi] Code Geass {episode:02d} "
+                            f"(BD 1920x1080 x264 AAC) [{checksum}].{extension}"
+                        ),
                         f"episode {episode} {extension}".encode(),
                     )
                 )

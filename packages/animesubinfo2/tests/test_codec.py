@@ -3,7 +3,7 @@
 import dataclasses
 import json
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from typing import Any, get_args
 
 import pytest
@@ -52,7 +52,7 @@ SUBTITLE = Subtitle(
     to_episode=None,
     author="someone",
     added_by=None,
-    added_at=datetime(2026, 12, 1, 18, 30, tzinfo=timezone.utc),
+    added_at=datetime(2026, 12, 1, 18, 30, tzinfo=UTC),
     updated_at=None,
     rating=Rating(good=3, bad=1),
     files=(SubtitleFile(id=7, filename="naruto 001.ass", format="ASS"),),

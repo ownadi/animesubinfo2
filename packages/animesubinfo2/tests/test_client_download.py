@@ -2,6 +2,7 @@
 
 import io
 import zipfile
+from typing import ClassVar
 
 import httpx
 import pytest
@@ -42,14 +43,13 @@ class TestDownload:
     async def test_single_file(self, site: FakeSite):
         site.add(f"{SUB}/pobierz", file_response(b"[Script Info]", "Show - 05.ass"))
 
-        async with site.client() as client:
-            async with client.download("show-tv/odc-5-a") as download:
-                assert isinstance(download, Download)
-                assert download.filename == "Show - 05.ass"
-                assert download.content_type == "application/octet-stream"
-                assert download.size == 13
-                assert not download.is_archive
-                chunks = [chunk async for chunk in download.aiter_bytes()]
+        async with site.client() as client, client.download("show-tv/odc-5-a") as download:
+            assert isinstance(download, Download)
+            assert download.filename == "Show - 05.ass"
+            assert download.content_type == "application/octet-stream"
+            assert download.size == 13
+            assert not download.is_archive
+            chunks = [chunk async for chunk in download.aiter_bytes()]
 
         assert b"".join(chunks) == b"[Script Info]"
 
@@ -57,10 +57,9 @@ class TestDownload:
         data = zip_of(("a.ass", b"a"), ("b.ass", b"b"))
         site.add(f"{SUB}/pobierz", file_response(data, "Show ep5 [A].zip", "application/zip"))
 
-        async with site.client() as client:
-            async with client.download("show-tv/odc-5-a") as download:
-                assert download.is_archive
-                assert await download.read() == data
+        async with site.client() as client, client.download("show-tv/odc-5-a") as download:
+            assert download.is_archive
+            assert await download.read() == data
 
     async def test_one_file_by_id(self, site: FakeSite):
         site.add(f"{SUB}/pobierz/22437", file_response(b"dialogue", "Show - 05.ass"))
@@ -91,12 +90,11 @@ class TestDownload:
             ),
         )
 
-        async with site.client() as client:
-            async with client.download("show-tv/odc-5-a") as download:
-                assert produced == []  # nothing is read before the caller asks
-                async for _ in download.aiter_bytes():
-                    break
-                assert len(produced) < 5
+        async with site.client() as client, client.download("show-tv/odc-5-a") as download:
+            assert produced == []  # nothing is read before the caller asks
+            async for _ in download.aiter_bytes():
+                break
+            assert len(produced) < 5
 
         assert len(produced) < 5  # leaving early does not drain the body
 
@@ -116,17 +114,18 @@ class TestDownload:
             httpx.Response(200, content=b"x", headers={"content-disposition": header}),
         )
 
-        async with site.client() as client:
-            async with client.download("show-tv/odc-5-a") as download:
-                assert download.filename == expected
+        async with site.client() as client, client.download("show-tv/odc-5-a") as download:
+            assert download.filename == expected
 
     async def test_filename_falls_back_to_something_usable(self, site: FakeSite):
         site.add(f"{SUB}/pobierz/7", httpx.Response(200, content=b"x"))
 
-        async with site.client() as client:
-            async with client.download("show-tv/odc-5-a", file=7) as download:
-                assert download.filename == "7"
-                assert download.size == 1
+        async with (
+            site.client() as client,
+            client.download("show-tv/odc-5-a", file=7) as download,
+        ):
+            assert download.filename == "7"
+            assert download.size == 1
 
     async def test_page_instead_of_a_file(self, site: FakeSite):
         site.add(f"{SUB}/pobierz", "<html><body><main>Zaloguj się</main></body></html>")
@@ -155,14 +154,17 @@ class TestDownload:
     async def test_read_refuses_oversized_content(self, site: FakeSite):
         site.add(f"{SUB}/pobierz", file_response(b"x" * 2048, "big.ass"))
 
-        async with site.client() as client:
-            async with client.download("show-tv/odc-5-a") as download:
-                with pytest.raises(DownloadError):
-                    await download.read(max_size=1024)
+        async with site.client() as client, client.download("show-tv/odc-5-a") as download:
+            with pytest.raises(DownloadError):
+                await download.read(max_size=1024)
 
 
 class TestDownloadBestFile:
-    FILES = [(1, "Czytaj to.txt"), (2, "[GroupB] Show - 05 [720p].ass"), (3, "[GroupA] Show - 05 [1080p].ass")]
+    FILES: ClassVar[list[tuple[int, str]]] = [
+        (1, "Czytaj to.txt"),
+        (2, "[GroupB] Show - 05 [720p].ass"),
+        (3, "[GroupA] Show - 05 [1080p].ass"),
+    ]
 
     async def test_only_the_best_file_is_downloaded(self, site: FakeSite):
         site.add(SUB, subtitle_html("show-tv", "odc-5-a", "Show", files=self.FILES))
