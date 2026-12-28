@@ -3,6 +3,8 @@ name = "animesubinfo2"
 version = "0.1.0"
 description = "Async Python client for searching and downloading anime subtitles from AnimeSub.info"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "ownadi", email = "ownadi@gmail.com" }
 ]
