@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- The version is filled in from pyproject.toml by build.py. -->
+<addon id="service.subtitles.animesubinfo" name="AnimeSub.info" version="0.0.0" provider-name="ownadi">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1"/>
+    <!-- Follows Kodi's own version: 21 is the oldest one supported. -->
+    <import addon="xbmc.addon" version="21.0.0"/>
+  </requires>
+  <extension point="xbmc.subtitle.module" library="main.py"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Polish anime subtitles from AnimeSub.info</summary>
+    <summary lang="pl_PL">Polskie napisy do anime z AnimeSub.info</summary>
+    <description lang="en_GB">Finds Polish subtitles for the anime you are watching on AnimeSub.info and orders them by how well they fit your video file.</description>
+    <description lang="pl_PL">Wyszukuje w serwisie AnimeSub.info polskie napisy do oglądanego anime i układa je według dopasowania do pliku wideo.</description>
+    <platform>all</platform>
+    <language>pl</language>
+    <license>MIT</license>
+    <website>https://animesub.info</website>
+    <source>https://github.com/ownadi/animesubinfo2</source>
+    <assets>
+      <icon>resources/icon.png</icon>
+    </assets>
+  </extension>
+</addon>

@@ -1,0 +1,66 @@
+name: Release Kodi add-on
+
+on:
+  push:
+    tags: ["animesubinfo2-kodi-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          # Release files are built without anything left by earlier runs.
+          enable-cache: false
+      - name: Check the tag against the add-on's version
+        run: |
+          version="$(uv version --package animesubinfo2-kodi --short)"
+          if [ "$GITHUB_REF_NAME" != "animesubinfo2-kodi-v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $version"
+            exit 1
+          fi
+      - run: uv run --no-project packages/animesubinfo2-kodi/build.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: addon
+          path: dist/service.subtitles.animesubinfo-*.zip
+          if-no-files-found: error
+
+  release:
+    name: Create the GitHub release
+    needs: [ci, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: addon
+      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes *.zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  repository:
+    name: Update the Kodi repository
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      # It fetches the newest release by itself.
+      - run: gh workflow run publish.yml --repo ownadi/repository.ownadi
+        env:
+          # Fine-grained token: "Actions: read and write" on that repository only.
+          GH_TOKEN: ${{ secrets.KODI_REPOSITORY_TOKEN }}

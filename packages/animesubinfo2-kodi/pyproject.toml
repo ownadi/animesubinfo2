@@ -1,0 +1,25 @@
+[project]
+name = "animesubinfo2-kodi"
+# Also the add-on's version: the build writes it into addon.xml. It continues
+# from the add-on for the old site (0.2.1), which this one replaces.
+version = "1.0.0"
+description = "AnimeSub.info subtitle service add-on for Kodi"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "ownadi" }]
+requires-python = ">=3.11"
+classifiers = [
+    # Shipped as a Kodi add-on; PyPI rejects uploads carrying this.
+    "Private :: Do Not Upload",
+]
+dependencies = [
+    "animesubinfo2[anitopy,cache]",
+]
+
+[tool.uv.sources]
+animesubinfo2 = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"

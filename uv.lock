@@ -5,11 +5,13 @@ requires-python = ">=3.11"
 [manifest]
 members = [
     "animesubinfo2",
+    "animesubinfo2-kodi",
 ]
 
 [manifest.dependency-groups]
 dev = [
     { name = "basedpyright", specifier = ">=1.39.10" },
+    { name = "kodistubs", specifier = ">=21.0.0,<22" },
     { name = "ruff", specifier = ">=0.17.8,<0.18" },
 ]
 
@@ -69,6 +71,17 @@ dev = [
     { name = "pytest-asyncio", specifier = ">=1.0.0" },
     { name = "pytest-cov", specifier = ">=7.0.0" },
 ]
+
+[[package]]
+name = "animesubinfo2-kodi"
+version = "1.0.0"
+source = { editable = "packages/animesubinfo2-kodi" }
+dependencies = [
+    { name = "animesubinfo2", extra = ["anitopy", "cache"] },
+]
+
+[package.metadata]
+requires-dist = [{ name = "animesubinfo2", extras = ["anitopy", "cache"], editable = "packages/animesubinfo2" }]
 
 [[package]]
 name = "aniparse"
@@ -320,6 +333,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/01/e1/2069291243c926a2ff1cd706c7f3eeb9b62144bf60f77c9fb9ff2fb26bd3/iniconfig-2.3.1.tar.gz", hash = "sha256:67f4b9c50da0dedf52af349e7749a80a9057a5031199791b906c3bb3ae878960", size = 21209, upload-time = "2026-10-06T22:48:38.076Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/56/43/4ca9e49d27a1fcf6bece6f6aec0ea46bb9112489b93d4b688fb415457bdb/iniconfig-2.3.1-py3-none-any.whl", hash = "sha256:9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7", size = 7552, upload-time = "2026-10-06T22:48:36.959Z" },
+]
+
+[[package]]
+name = "kodistubs"
+version = "21.0.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/24/bc/5cf6fcb211cfcfe572b48897140806c88d2c2ab7597d51dcac2313950304/Kodistubs-21.0.0.tar.gz", hash = "sha256:2c342eebf6c85c690788e6a4156a76d8eaa21b4e19e73df601ced0ca28d23576", size = 69842, upload-time = "2024-04-07T13:44:08.103Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c0/68/7ebaa78fa4ffe81e373419de1aa0aaa5a5f92b378ec616d7696646eecc87/Kodistubs-21.0.0-py3-none-any.whl", hash = "sha256:b82cf094648ad5c75cf532bc377e1255c71730011d23d664b7df8ac96aedd3e0", size = 71378, upload-time = "2024-04-07T13:44:06.109Z" },
 ]
 
 [[package]]

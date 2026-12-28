@@ -4,6 +4,8 @@ members = ["packages/*"]
 [dependency-groups]
 dev = [
     "basedpyright>=1.39.10",
+    # Type information for (and importable stand-ins of) Kodi's own modules.
+    "kodistubs>=21.0.0,<22",
     # Held to one minor series: newer ones widen the default rule set.
     "ruff>=0.17.8,<0.18",
 ]
@@ -25,6 +27,10 @@ root = "packages/animesubinfo2/tests"
 extraPaths = ["packages/animesubinfo2/tests"]
 
 [[tool.basedpyright.executionEnvironments]]
+root = "packages/animesubinfo2-kodi/tests"
+extraPaths = ["packages/animesubinfo2/tests"]
+
+[[tool.basedpyright.executionEnvironments]]
 root = "packages"
 
 [tool.ruff]
@@ -35,7 +41,8 @@ target-version = "py311"
 src = ["packages/*/src", "packages/*/tests"]
 
 [tool.pytest.ini_options]
-testpaths = ["packages/animesubinfo2/tests"]
+testpaths = ["packages/animesubinfo2/tests", "packages/animesubinfo2-kodi/tests"]
+# The Kodi add-on's tests borrow the library's fake site.
 pythonpath = ["packages/animesubinfo2/tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"

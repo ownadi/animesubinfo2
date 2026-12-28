@@ -30,6 +30,13 @@ jobs:
       - run: uv run --no-sync ruff check
       - run: uv run --no-sync basedpyright
       - run: uv build --all-packages
+      - run: uv run --no-sync packages/animesubinfo2-kodi/build.py
+      - name: Check that the Kodi add-on's bundled packages import on Kodi's Python
+        run: |
+          unzip -q dist/service.subtitles.animesubinfo-*.zip -d "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/service.subtitles.animesubinfo/resources/lib"
+          uv run --no-project --isolated --python 3.11 python -c \
+            "import animesubinfo2.cache.sqlite, animesubinfo2_kodi.service as s; assert s.candidates('A - 01.mkv', s.VideoFile(''))"
 
   test:
     name: Test (${{ matrix.os }}, Python ${{ matrix.python }})
