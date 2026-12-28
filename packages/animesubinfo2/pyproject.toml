@@ -1,0 +1,65 @@
+[project]
+name = "animesubinfo2"
+version = "0.1.0"
+description = "Async Python client for searching and downloading anime subtitles from AnimeSub.info"
+readme = "README.md"
+authors = [
+    { name = "ownadi", email = "ownadi@gmail.com" }
+]
+# The floor is the Python embedded in the current stable Kodi (21 "Omega":
+# 3.11); the ceiling is the newest CPython, which the workspace develops on.
+requires-python = ">=3.11"
+classifiers = [
+    "Framework :: AsyncIO",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Typing :: Typed",
+]
+dependencies = [
+    # Reads video file names. Ships wheels for macOS, Windows and glibc Linux;
+    # where it cannot be installed, the pure-Python extras below take over.
+    "anitomy-ng>=1.0.10",
+    "httpx>=0.28.1",
+]
+
+[project.optional-dependencies]
+# Alternative, pure-Python file name parsers.
+anitopy = [
+    "anitopy>=2.1.1",
+]
+aniparse = [
+    "aniparse>=2.1.0",
+]
+# Persistent SQLite cache storage: `pip install animesubinfo2[cache]`.
+cache = [
+    "aiosqlite>=0.21.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.2",
+    "pytest-asyncio>=1.0.0",
+    "pytest-cov>=7.0.0",
+    # Every bundled parser adapter is tested.
+    "anitopy>=2.1.1",
+    "aniparse>=2.1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-m 'not live'"
+markers = [
+    "live: talks to the real animesub.info (opt in with `-m live`)",
+]

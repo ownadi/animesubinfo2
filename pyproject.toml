@@ -1,0 +1,40 @@
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.39.10",
+]
+
+[tool.basedpyright]
+# Shared by the editor LSP and CI, so both agree.
+typeCheckingMode = "standard"
+# Lowest interpreter the workspace supports: the one embedded in the current
+# stable Kodi (21 "Omega" ships 3.11). Raise it together with `requires-python`
+# and ruff's `target-version` when Kodi 21 is dropped.
+pythonVersion = "3.11"
+venvPath = "."
+venv = ".venv"
+include = ["packages"]
+exclude = ["**/__pycache__", "**/.pytest_cache"]
+
+[[tool.basedpyright.executionEnvironments]]
+root = "packages/animesubinfo2/tests"
+extraPaths = ["packages/animesubinfo2/tests"]
+
+[[tool.basedpyright.executionEnvironments]]
+root = "packages"
+
+[tool.ruff]
+# Same floor as `pythonVersion` above.
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["packages/animesubinfo2/tests"]
+pythonpath = ["packages/animesubinfo2/tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-m 'not live'"
+markers = [
+    "live: talks to the real animesub.info (opt in with `-m live`)",
+]
